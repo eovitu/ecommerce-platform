@@ -1,0 +1,73 @@
+spring:
+  application:
+    name: order
+  task:
+    scheduling:
+      pool:
+        # Liquidação, expiração e limpezas não esperam umas pelas outras.
+        size: 3
+  data:
+    redis:
+      repositories:
+        enabled: false
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:kafka:9092}
+    consumer:
+      group-id: order
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      properties:
+        # Tempo até outra instância assumir as partições de uma que morreu. O padrão é 45 s.
+        "[session.timeout.ms]": 15000
+        "[heartbeat.interval.ms]": 5000
+    properties:
+      # Sem isto o consumidor resolve o DNS ao ser criado e o serviço não sobe sem o Kafka.
+      # O valor é o prazo para continuar tentando (um ano).
+      "[bootstrap.resolve.timeout.ms]": 31536000000
+  datasource:
+    hikari:
+      # Menor que os 5 s do gateway, para o cliente receber um 503 claro em vez de esperar à toa.
+      connection-timeout: 3000
+
+server:
+  port: 8080
+  shutdown: graceful
+
+management:
+  health:
+    # O serviço funciona sem Redis, e o usuário dele não pode executar INFO.
+    redis:
+      enabled: false
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      group:
+        readiness:
+          include: readinessState,db
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+platform:
+  jwt:
+    jwk-set-uri: http://identity:8080/.well-known/jwks.json
+    issuer: https://identity.ecommerce.local
+    audience: ecommerce-api
+
+orders:
+  max-units-per-product: 10
+  max-active-per-user: 5
+  reservation-duration: 15m
+  seed-demo: false
+  lock-enabled: true
+  scheduling:
+    enabled: true
+  expiration:
+    delay: 5s
+
+payments:
+  simulator:
+    delay: 2s
+    poll-delay: 500ms
