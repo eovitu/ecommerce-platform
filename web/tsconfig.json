@@ -15,5 +15,5 @@
     "allowImportingTsExtensions": true,
     "paths": { "@/*": ["./src/*"] }
   },
-  "include": ["src", "e2e", "*.ts"]
+  "include": ["src", "e2e", "demo", "*.ts"]
 }

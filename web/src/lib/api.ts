@@ -1,3 +1,4 @@
+import { transport } from './transport';
 import type { Session } from './types';
 
 export const API_ORIGIN: string = import.meta.env.VITE_API_ORIGIN ?? 'http://localhost:8080';
@@ -85,7 +86,7 @@ async function send<T>(method: string, path: string, options: Options, token?: s
   const timeout = AbortSignal.timeout(options.timeoutMs ?? TIMEOUT_MS);
   let response: Response;
   try {
-    response = await fetch(BASE + path, {
+    response = await transport(BASE + path, {
       method,
       headers,
       credentials: 'include',

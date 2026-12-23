@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { Link, Outlet, ScrollRestoration, useLocation } from 'react-router';
 import { useAuth } from '@/lib/auth';
 import { useCart } from '@/lib/cart';
+import { DEMO } from '@/lib/demo';
 import { useCategories } from '@/lib/queries';
 import { Digits } from '@/ui/digits';
 import { Panel } from '@/ui/panel';
@@ -80,6 +81,7 @@ export function StoreLayout() {
         <Outlet />
       </main>
       <Footer />
+      {DEMO && <p role="note" className="pointer-events-none fixed bottom-3 left-3 z-30 mr-3 rounded-full bg-tinta px-3.5 py-1.5 text-sm text-papel">Demonstração: dados de exemplo, sem pagamento real</p>}
 
       <Panel open={opened === 'menu'} onClose={close} kind="cortina" label="Menu">
         <div className="margem flex h-16 items-center justify-between">
@@ -92,7 +94,7 @@ export function StoreLayout() {
           ))}
           <div className="mt-8 flex flex-wrap gap-x-6 text-nevoa">
             <Link to={user ? '/pedidos' : '/entrar'} className="py-2" onClick={close}>{user ? 'Meus pedidos' : 'Entrar'}</Link>
-            <Link to={user ? '/conta' : '/criar-conta'} className="py-2" onClick={close}>{user ? 'Minha conta' : 'Criar conta'}</Link>
+            <Link to={user ? '/conta' : '/criar-conta'} className={`py-2 ${DEMO && !user ? 'hidden' : ''}`} onClick={close}>{user ? 'Minha conta' : 'Criar conta'}</Link>
           </div>
         </nav>
       </Panel>
