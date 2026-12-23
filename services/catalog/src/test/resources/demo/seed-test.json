@@ -1,0 +1,11 @@
+[
+  {"slug": "mouse-sem-fio", "name": "Mouse sem fio", "price": "349.90",
+   "description": "Descrição nova do mouse.", "categories": ["perifericos"],
+   "images": [{"url": "/api/v1/media/mouse-sem-fio-1-800.webp", "alt": "Mouse visto de cima"},
+              {"url": "/api/v1/media/mouse-sem-fio-2-800.webp", "alt": "Mouse de lado"}]},
+  {"slug": "teclado-mecanico", "name": "Teclado mecânico", "price": "79.90",
+   "description": "Descrição nova do teclado.", "categories": ["mesa"],
+   "images": [{"url": "/api/v1/media/teclado-mecanico-1-800.webp", "alt": "Teclado"}]},
+  {"slug": "cabo-trancado", "name": "Cabo trançado", "price": "279.90",
+   "description": "Descrição nova do cabo.", "categories": ["perifericos", "audio"], "images": []}
+]

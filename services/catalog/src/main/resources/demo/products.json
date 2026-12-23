@@ -1,0 +1,232 @@
+[
+  {
+    "slug": "fone-grafite",
+    "name": "Fone Grafite",
+    "price": "1299.90",
+    "categories": [
+      "audio"
+    ],
+    "description": "Conchas largas de metal fosco e uma faixa de tecido que divide o peso pela cabeça inteira. Isola o barulho da rua e passa trinta horas longe da tomada.",
+    "images": [
+      {
+        "url": "/api/v1/media/fone-grafite-1-800.webp",
+        "alt": "Fone de ouvido grafite com conchas arredondadas de metal"
+      }
+    ]
+  },
+  {
+    "slug": "mouse-sem-fio",
+    "name": "Mouse Marfim",
+    "price": "389.90",
+    "categories": [
+      "perifericos"
+    ],
+    "description": "Leve o bastante para esquecer que está na mão. A casca fosca não escorrega, os botões laterais ficam embaixo do polegar e a bateria aguenta a semana.",
+    "images": [
+      {
+        "url": "/api/v1/media/mouse-sem-fio-1-800.webp",
+        "alt": "Mouse branco sem fio visto de lado"
+      },
+      {
+        "url": "/api/v1/media/mouse-sem-fio-2-800.webp",
+        "alt": "O mesmo mouse visto de cima"
+      }
+    ]
+  },
+  {
+    "slug": "fone-salvia",
+    "name": "Fone Sálvia",
+    "price": "749.90",
+    "categories": [
+      "audio"
+    ],
+    "description": "Um fone de estúdio com cor de planta. As conchas giram para ouvir de um lado só e as espumas trocam em um minuto, sem ferramenta.",
+    "images": [
+      {
+        "url": "/api/v1/media/fone-salvia-1-800.webp",
+        "alt": "Fone de estúdio verde-sálvia com hastes de metal"
+      }
+    ]
+  },
+  {
+    "slug": "caixa-de-som-bluetooth",
+    "name": "Caixa Disco",
+    "price": "649.90",
+    "categories": [
+      "audio"
+    ],
+    "description": "Um disco de alumínio perfurado que toca para todos os lados. Vai do banheiro para o quintal, aguenta respingo e segue por dezoito horas.",
+    "images": [
+      {
+        "url": "/api/v1/media/caixa-de-som-bluetooth-1-800.webp",
+        "alt": "Caixa de som redonda de alumínio dourado perfurado"
+      }
+    ]
+  },
+  {
+    "slug": "teclado-areia",
+    "name": "Teclado Areia",
+    "price": "899.90",
+    "categories": [
+      "perifericos"
+    ],
+    "description": "Setenta e cinco por cento do tamanho, com tudo que importa no lugar. Teclas em areia, musgo e barro, botão de volume giratório e um som grave a cada toque.",
+    "images": [
+      {
+        "url": "/api/v1/media/teclado-areia-1-800.webp",
+        "alt": "Teclado mecânico em tons de areia, verde e laranja"
+      }
+    ]
+  },
+  {
+    "slug": "fones-sem-fio-creme",
+    "name": "Fones Creme",
+    "price": "459.90",
+    "categories": [
+      "audio"
+    ],
+    "description": "Saem do estojo já conectados. Leves, sem ponta de silicone e com microfone que entende você na calçada.",
+    "images": [
+      {
+        "url": "/api/v1/media/fones-sem-fio-creme-1-800.webp",
+        "alt": "Fones sem fio creme dentro do estojo aberto"
+      }
+    ]
+  },
+  {
+    "slug": "microfone-estudio",
+    "name": "Microfone Estúdio",
+    "price": "2190.00",
+    "categories": [
+      "audio"
+    ],
+    "description": "O microfone de rádio que fala baixo e grave. Pega a sua voz e deixa o ventilador de fora. Vem com o suporte para braço.",
+    "images": [
+      {
+        "url": "/api/v1/media/microfone-estudio-1-800.webp",
+        "alt": "Microfone de estúdio preto preso por cima"
+      }
+    ]
+  },
+  {
+    "slug": "teclado-edicao-limitada",
+    "name": "Teclado Menta",
+    "price": "1490.00",
+    "categories": [
+      "perifericos"
+    ],
+    "description": "Edição limitada, em lote pequeno. Teclas em azul-menta com modificadores coloridos, corpo de alumínio e botão de latão torneado.",
+    "images": [
+      {
+        "url": "/api/v1/media/teclado-edicao-limitada-1-800.webp",
+        "alt": "Teclado azul-menta com teclas coloridas e botão dourado"
+      }
+    ]
+  },
+  {
+    "slug": "teclado-mecanico",
+    "name": "Teclado Carbono",
+    "price": "599.90",
+    "categories": [
+      "perifericos"
+    ],
+    "description": "Teclas grafite em um corpo claro, com Esc e Enter vermelhos. Tamanho sem teclado numérico, para o mouse ficar perto.",
+    "images": [
+      {
+        "url": "/api/v1/media/teclado-mecanico-1-800.webp",
+        "alt": "Teclado cinza e grafite com teclas vermelhas"
+      }
+    ]
+  },
+  {
+    "slug": "caixa-seixo",
+    "name": "Caixa Seixo",
+    "price": "279.90",
+    "categories": [
+      "audio"
+    ],
+    "description": "Cabe na palma e toca mais alto do que parece. Tela de metal, borda emborrachada e dezesseis horas de bateria.",
+    "images": [
+      {
+        "url": "/api/v1/media/caixa-seixo-1-800.webp",
+        "alt": "Caixa de som cinza oval com tela de metal"
+      }
+    ]
+  },
+  {
+    "slug": "luminaria-de-mesa",
+    "name": "Luminária Braço",
+    "price": "529.90",
+    "categories": [
+      "mesa"
+    ],
+    "description": "Um braço articulado que para onde você soltar. A luz sai de um anel sem brilho direto, em três temperaturas.",
+    "images": [
+      {
+        "url": "/api/v1/media/luminaria-de-mesa-1-800.webp",
+        "alt": "Luminária de mesa laranja com braço articulado"
+      }
+    ]
+  },
+  {
+    "slug": "fone-prata",
+    "name": "Fone Prata",
+    "price": "1299.90",
+    "categories": [
+      "audio"
+    ],
+    "description": "O mesmo desenho do Grafite em alumínio natural. A cor muda com a luz da sala ao longo do dia.",
+    "images": [
+      {
+        "url": "/api/v1/media/fone-prata-1-800.webp",
+        "alt": "Fone de ouvido prateado com conchas de alumínio"
+      }
+    ]
+  },
+  {
+    "slug": "microfone-usb",
+    "name": "Microfone de Mesa",
+    "price": "799.90",
+    "categories": [
+      "audio",
+      "mesa"
+    ],
+    "description": "Liga no USB e grava. Quatro formas de captar, volume na frente e um pé pesado que não tomba com o cabo.",
+    "images": [
+      {
+        "url": "/api/v1/media/microfone-usb-1-800.webp",
+        "alt": "Microfone de mesa prateado com base redonda"
+      }
+    ]
+  },
+  {
+    "slug": "fones-sem-fio-preto",
+    "name": "Fones Pretos",
+    "price": "349.90",
+    "categories": [
+      "audio"
+    ],
+    "description": "Encaixe firme para correr e estojo que cabe no bolso da frente. Dez minutos de carga valem duas horas de música.",
+    "images": [
+      {
+        "url": "/api/v1/media/fones-sem-fio-preto-1-800.webp",
+        "alt": "Fones sem fio pretos no estojo aberto"
+      }
+    ]
+  },
+  {
+    "slug": "cabo-trancado",
+    "name": "Cabo Trançado",
+    "price": "89.90",
+    "categories": [
+      "cabos"
+    ],
+    "description": "Um cabo com três pontas: USB-C, Lightning e micro USB. Malha trançada que não embola e conectores de alumínio.",
+    "images": [
+      {
+        "url": "/api/v1/media/cabo-trancado-1-800.webp",
+        "alt": "Cabo laranja trançado com vários conectores"
+      }
+    ]
+  }
+]

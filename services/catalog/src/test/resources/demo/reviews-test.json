@@ -1,0 +1,8 @@
+[
+  {"product": "mouse-sem-fio", "rating": 5, "author": "Lívia M.", "title": "Ótimo", "body": "Leve.",
+   "daysAgo": 3, "featured": true},
+  {"product": "teclado-mecanico", "rating": 3, "author": "Caio F.", "title": "Bom", "body": "Faz barulho.",
+   "daysAgo": 40, "featured": false},
+  {"product": "nao-existe", "rating": 4, "author": "Denise A.", "title": "Sumiu", "body": "Sem produto.",
+   "daysAgo": 1, "featured": false}
+]

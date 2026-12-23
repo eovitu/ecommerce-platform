@@ -1,0 +1,308 @@
+[
+  {
+    "product": "fone-grafite",
+    "rating": 5,
+    "author": "Lívia M.",
+    "title": "Esqueço que estou usando",
+    "body": "Trabalho em sala aberta. Coloco às nove e tiro no almoço, sem marca na orelha.",
+    "daysAgo": 3,
+    "featured": true
+  },
+  {
+    "product": "fone-grafite",
+    "rating": 5,
+    "author": "Otávio R.",
+    "title": "O silêncio dele é bom",
+    "body": "No ônibus o motor some e a música fica. A faixa de tecido não esquenta.",
+    "daysAgo": 20,
+    "featured": false
+  },
+  {
+    "product": "fone-grafite",
+    "rating": 4,
+    "author": "Denise A.",
+    "title": "Pesado, mas bem distribuído",
+    "body": "Nos primeiros dias notei o peso. Depois passou. O som compensa.",
+    "daysAgo": 37,
+    "featured": false
+  },
+  {
+    "product": "mouse-sem-fio",
+    "rating": 5,
+    "author": "Caio F.",
+    "title": "Minha mão parou de doer",
+    "body": "Vinha de um mouse grande e pesado. Esse anda sozinho na mesa.",
+    "daysAgo": 54,
+    "featured": true
+  },
+  {
+    "product": "mouse-sem-fio",
+    "rating": 4,
+    "author": "Renata S.",
+    "title": "Leve de verdade",
+    "body": "Só queria que o receptor tivesse um lugar para guardar.",
+    "daysAgo": 71,
+    "featured": false
+  },
+  {
+    "product": "mouse-sem-fio",
+    "rating": 5,
+    "author": "Ígor L.",
+    "title": "Bateria sem susto",
+    "body": "Carreguei no domingo e só lembrei dele na outra segunda.",
+    "daysAgo": 88,
+    "featured": false
+  },
+  {
+    "product": "fone-salvia",
+    "rating": 5,
+    "author": "Bianca T.",
+    "title": "A cor é igual à da foto",
+    "body": "Verde bem calmo, fosco. Uso para editar podcast e o grave não engana.",
+    "daysAgo": 105,
+    "featured": true
+  },
+  {
+    "product": "fone-salvia",
+    "rating": 5,
+    "author": "Marcelo D.",
+    "title": "Conserto fácil",
+    "body": "O cachorro comeu uma espuma. Troquei em um minuto e segui a vida.",
+    "daysAgo": 122,
+    "featured": false
+  },
+  {
+    "product": "fone-salvia",
+    "rating": 3,
+    "author": "Paula N.",
+    "title": "Bom, mas aperta",
+    "body": "Tenho a cabeça grande e precisei de uma semana até ele ceder.",
+    "daysAgo": 139,
+    "featured": false
+  },
+  {
+    "product": "caixa-de-som-bluetooth",
+    "rating": 5,
+    "author": "Júlio C.",
+    "title": "Enche a cozinha",
+    "body": "Fica pendurada perto da pia. Já tomou respingo de tudo e continua igual.",
+    "daysAgo": 156,
+    "featured": true
+  },
+  {
+    "product": "caixa-de-som-bluetooth",
+    "rating": 4,
+    "author": "Sandra P.",
+    "title": "Bonita até desligada",
+    "body": "O alumínio arranha se for solto na mochila, então ando com um saquinho.",
+    "daysAgo": 13,
+    "featured": false
+  },
+  {
+    "product": "teclado-areia",
+    "rating": 5,
+    "author": "Téo V.",
+    "title": "O som é grave, sem estalo",
+    "body": "Gravei uma reunião digitando e ninguém reclamou. O botão de volume vicia.",
+    "daysAgo": 30,
+    "featured": true
+  },
+  {
+    "product": "teclado-areia",
+    "rating": 5,
+    "author": "Aline G.",
+    "title": "Finalmente uma cor de gente",
+    "body": "Combina com a mesa de madeira e as teclas não ficaram lisas em quatro meses.",
+    "daysAgo": 47,
+    "featured": false
+  },
+  {
+    "product": "teclado-areia",
+    "rating": 4,
+    "author": "Bruno K.",
+    "title": "Alto na frente",
+    "body": "Precisei de um apoio de punho. Com ele ficou perfeito.",
+    "daysAgo": 64,
+    "featured": false
+  },
+  {
+    "product": "fones-sem-fio-creme",
+    "rating": 4,
+    "author": "Helena B.",
+    "title": "Conecta antes de eu pensar",
+    "body": "Abro a tampa e já está tocando. No metrô falta isolamento.",
+    "daysAgo": 81,
+    "featured": true
+  },
+  {
+    "product": "fones-sem-fio-creme",
+    "rating": 5,
+    "author": "Davi M.",
+    "title": "Ligação limpa",
+    "body": "Falo andando na avenida e do outro lado me ouvem bem.",
+    "daysAgo": 98,
+    "featured": false
+  },
+  {
+    "product": "microfone-estudio",
+    "rating": 5,
+    "author": "Nara L.",
+    "title": "Parece que cheguei na rádio",
+    "body": "Meu quarto não tem tratamento nenhum e mesmo assim a voz sai limpa.",
+    "daysAgo": 115,
+    "featured": true
+  },
+  {
+    "product": "microfone-estudio",
+    "rating": 4,
+    "author": "Fábio J.",
+    "title": "Precisa de ganho",
+    "body": "A interface barata ficou no limite. Com um pré decente ele abre.",
+    "daysAgo": 132,
+    "featured": false
+  },
+  {
+    "product": "teclado-edicao-limitada",
+    "rating": 5,
+    "author": "Yasmin O.",
+    "title": "Consegui no segundo lote",
+    "body": "O botão de latão é pesado e gira macio. Virou o objeto mais bonito da casa.",
+    "daysAgo": 149,
+    "featured": true
+  },
+  {
+    "product": "teclado-edicao-limitada",
+    "rating": 5,
+    "author": "Pedro H.",
+    "title": "Valeu a espera",
+    "body": "Veio bem embalado e com as teclas extras. O azul é mais claro ao vivo.",
+    "daysAgo": 6,
+    "featured": false
+  },
+  {
+    "product": "teclado-mecanico",
+    "rating": 5,
+    "author": "Lucas E.",
+    "title": "Trabalha quieto",
+    "body": "Uso oito horas por dia. O Enter vermelho ajuda mais do que eu esperava.",
+    "daysAgo": 23,
+    "featured": false
+  },
+  {
+    "product": "teclado-mecanico",
+    "rating": 4,
+    "author": "Carla V.",
+    "title": "Compacto na medida",
+    "body": "Senti falta do numérico só na primeira semana.",
+    "daysAgo": 40,
+    "featured": false
+  },
+  {
+    "product": "caixa-seixo",
+    "rating": 4,
+    "author": "Rui A.",
+    "title": "Pequena e valente",
+    "body": "Levo no bolso do casaco. Em volume máximo ela treme um pouco na mesa.",
+    "daysAgo": 57,
+    "featured": false
+  },
+  {
+    "product": "caixa-seixo",
+    "rating": 5,
+    "author": "Mônica F.",
+    "title": "Presente que deu certo",
+    "body": "Comprei uma, voltei e comprei mais duas.",
+    "daysAgo": 74,
+    "featured": false
+  },
+  {
+    "product": "luminaria-de-mesa",
+    "rating": 5,
+    "author": "Edu S.",
+    "title": "Fica onde eu solto",
+    "body": "O braço não desce sozinho e a luz não reflete na tela.",
+    "daysAgo": 91,
+    "featured": true
+  },
+  {
+    "product": "luminaria-de-mesa",
+    "rating": 4,
+    "author": "Vera C.",
+    "title": "Laranja forte",
+    "body": "É mais viva que a foto. Eu gostei, meu marido demorou.",
+    "daysAgo": 108,
+    "featured": false
+  },
+  {
+    "product": "fone-prata",
+    "rating": 5,
+    "author": "Gisele R.",
+    "title": "Muda com a janela",
+    "body": "De manhã é quase branco, no fim da tarde fica dourado.",
+    "daysAgo": 125,
+    "featured": false
+  },
+  {
+    "product": "fone-prata",
+    "rating": 4,
+    "author": "Hugo P.",
+    "title": "Marca de dedo aparece",
+    "body": "O som é ótimo. Deixo um paninho por perto.",
+    "daysAgo": 142,
+    "featured": false
+  },
+  {
+    "product": "microfone-usb",
+    "rating": 5,
+    "author": "Ivo N.",
+    "title": "Liguei e gravei",
+    "body": "Nada para instalar. O pé pesado segura até quando esbarro na mesa.",
+    "daysAgo": 159,
+    "featured": false
+  },
+  {
+    "product": "microfone-usb",
+    "rating": 4,
+    "author": "Tânia B.",
+    "title": "Bom para aula",
+    "body": "Meus alunos notaram a diferença no primeiro dia.",
+    "daysAgo": 16,
+    "featured": false
+  },
+  {
+    "product": "fones-sem-fio-preto",
+    "rating": 5,
+    "author": "Wesley D.",
+    "title": "Não caem",
+    "body": "Corro dez quilômetros e eles continuam no lugar.",
+    "daysAgo": 33,
+    "featured": false
+  },
+  {
+    "product": "fones-sem-fio-preto",
+    "rating": 3,
+    "author": "Lara Q.",
+    "title": "Estojo pega poeira",
+    "body": "O fone é bom, mas o preto fosco do estojo suja fácil.",
+    "daysAgo": 50,
+    "featured": false
+  },
+  {
+    "product": "cabo-trancado",
+    "rating": 5,
+    "author": "Nélio T.",
+    "title": "Um cabo na mochila",
+    "body": "Aposentei três. A malha não embola nem dentro do bolso.",
+    "daysAgo": 67,
+    "featured": false
+  },
+  {
+    "product": "cabo-trancado",
+    "rating": 4,
+    "author": "Ester M.",
+    "title": "Curto para a cama",
+    "body": "Na mesa funciona bem. Queria uma versão de dois metros.",
+    "daysAgo": 84,
+    "featured": false
+  }
+]
