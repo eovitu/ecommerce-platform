@@ -67,7 +67,6 @@ export function demo(): Plugin {
       order: 'post',
       handler(_, bundle) {
         for (const name of readdirSync(media)) this.emitFile({ type: 'asset', fileName: `media/${name}`, source: readFileSync(resolve(media, name)) });
-        this.emitFile({ type: 'asset', fileName: 'vercel.json', source: readFileSync(resolve(import.meta.dirname, 'vercel.json')) });
         const page = bundle['index.html'];
         if (page?.type !== 'asset') throw new Error('index.html não foi gerado');
         const html = String(page.source);
@@ -87,7 +86,7 @@ export function demo(): Plugin {
     },
     /** Responde como a hospedagem: mesmos cabeçalhos e a mesma página para as rotas. */
     configurePreviewServer(server) {
-      const config = JSON.parse(readFileSync(resolve(import.meta.dirname, 'vercel.json'), 'utf8')) as { headers: { source: string; headers: { key: string; value: string }[] }[] };
+      const config = JSON.parse(readFileSync(resolve(import.meta.dirname, '../vercel.json'), 'utf8')) as { headers: { source: string; headers: { key: string; value: string }[] }[] };
       server.middlewares.use((request, response, next) => {
         const path = (request.url ?? '/').split('?')[0]!;
         for (const rule of config.headers) {
