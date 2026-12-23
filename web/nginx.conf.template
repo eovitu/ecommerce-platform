@@ -1,0 +1,29 @@
+# Só o endereço da API muda; o entrypoint da imagem troca ${API_ORIGIN}.
+map $uri $cache {
+    default          "no-cache";
+    ~^/assets/       "public, max-age=31536000, immutable";
+    ~^/foto/         "public, max-age=86400";
+}
+
+server {
+    listen 3000;
+    root /usr/share/nginx/html;
+    server_tokens off;
+
+    gzip on;
+    gzip_comp_level 6;
+    gzip_min_length 512;
+    gzip_types text/css application/javascript image/svg+xml;
+
+    add_header Cache-Control $cache always;
+    add_header Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: ${API_ORIGIN}; connect-src ${API_ORIGIN}; base-uri 'none'; form-action 'self'; frame-ancestors 'none'" always;
+    add_header X-Content-Type-Options nosniff always;
+    add_header Referrer-Policy strict-origin-when-cross-origin always;
+    add_header Permissions-Policy "camera=(), geolocation=(), microphone=()" always;
+    add_header Cross-Origin-Opener-Policy same-origin always;
+
+    # Arquivo que não existe é 404 de verdade; o resto é rota da aplicação.
+    location /assets/ { try_files $uri =404; }
+    location /foto/ { try_files $uri =404; }
+    location / { try_files $uri /index.html; }
+}
