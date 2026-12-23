@@ -1,0 +1,25 @@
+server:
+  port: 8080
+  forward-headers-strategy: none
+
+spring:
+  application:
+    name: identity
+  datasource:
+    hikari:
+      # Menor que os 5 s do gateway, para o cliente receber um 503 claro em vez de esperar à toa.
+      connection-timeout: 3000
+
+platform:
+  jwt:
+    issuer: https://identity.ecommerce.local
+    audience: ecommerce-api
+
+management:
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      group:
+        readiness:
+          include: readinessState,db
