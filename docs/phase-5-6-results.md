@@ -20,11 +20,25 @@ A sala de espera ficou para a fase 7, junto do serviço que a controla.
 | 20 telas em dois tamanhos, Playwright com API simulada | 40 testes, sem violação do axe, erro no console ou rolagem lateral |
 | Fluxos na plataforma no ar, Playwright | 4 testes, duas rodadas seguidas |
 | `./dev.ps1 smoke` | Passou |
-| `./dev.ps1 race` | 200 compras do último item com duas instâncias do `order`: 1 aceita, 199 `OUT_OF_STOCK`, em 6,2 s logo depois de as instâncias subirem e com outra medição rodando |
+| `./dev.ps1 race` | 200 compras do último item com duas instâncias do `order`: 1 aceita, 199 `OUT_OF_STOCK`, em 1,8 s. Uma rodada anterior, com o computador ocupado, levou 6,2 s com o mesmo resultado |
+
+## Quedas
+
+`./dev.ps1 failures` derruba um serviço por vez e testa logo em seguida.
+
+| Fora do ar | Logo após a queda | Voltou sozinho em |
+|---|---|---|
+| `order` | Loja, login e busca funcionam. Compra e pedidos respondem 503 | 9,7 s |
+| `search` | Só a busca para | 13,2 s |
+| Elasticsearch | Só a busca para | 29,7 s |
+| Redis | Nada para | 0,1 s |
+| PostgreSQL | Produtos e busca funcionam. Login, compra e pedidos respondem 503 | 10,6 s |
+
+O tempo conta depois de religar o contêiner. `identity` e `catalog` também caíram e voltaram, mas o tempo deles não ficou registrado nesta rodada. A tabela completa anterior está na [fase 4](phase-4-results.md).
 
 ## Velocidade da loja
 
-Mediana de três aberturas com o cache vazio, no Chromium. O celular é simulado: Pixel 7, rede de 1,6 Mb/s com 150 ms de atraso e processador 4 vezes mais lento.
+Mediana de três aberturas com o cache vazio, no Chromium. Outros programas usavam o computador, e uma segunda medição deu quase o mesmo: 3.020 ms no início e 3.636 ms em produtos, no celular simulado. O celular é simulado: Pixel 7, rede de 1,6 Mb/s com 150 ms de atraso e processador 4 vezes mais lento.
 
 | Página | LCP | CLS |
 |---|---|---|
