@@ -1,0 +1,2 @@
+com.ecommerce.platform.web.PlatformWebAutoConfiguration
+com.ecommerce.platform.web.PlatformOpenApiAutoConfiguration

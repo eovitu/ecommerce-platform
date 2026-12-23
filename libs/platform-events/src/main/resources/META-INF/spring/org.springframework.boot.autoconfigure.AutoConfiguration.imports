@@ -1,0 +1,2 @@
+com.ecommerce.platform.events.PlatformEventsAutoConfiguration
+com.ecommerce.platform.events.PlatformHealthAutoConfiguration
