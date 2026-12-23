@@ -60,6 +60,45 @@ test('busca com erro de digitação, compra, é recusado e paga', async ({ page 
   await expect(page.getByRole('main').getByText('Pago', { exact: true })).toBeVisible();
 });
 
+test('a tela de carregamento dura de 1 a 3 segundos e deixa tudo no cache', async ({ page }) => {
+  await page.addInitScript(() => {
+    new MutationObserver((_, observer) => {
+      const screen = document.getElementById('carregando');
+      if (!screen?.classList.contains('carregando-saindo')) return;
+      (window as unknown as { left: number }).left = performance.now();
+      observer.disconnect();
+    }).observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+  });
+  const left = async () => {
+    await expect(page.locator('#carregando')).toHaveCount(0);
+    return page.evaluate(() => (window as unknown as { left: number }).left);
+  };
+  await page.goto('/', { waitUntil: 'commit' });
+  await expect(page.getByRole('status', { name: 'Carregando a loja' })).toBeVisible();
+  const first = await left();
+  expect(first).toBeGreaterThanOrEqual(990);
+  expect(first).toBeLessThan(3500);
+  const downloaded = () => page.evaluate(() => performance.getEntriesByType('resource')
+    .filter(entry => entry.name.includes('/media/') && (entry as PerformanceResourceTiming).transferSize > 0).length);
+  // As fotos das próximas telas também chegam, sem ninguém rolar a página. O cabo é o último da lista.
+  await expect.poll(() => page.evaluate(() => performance.getEntriesByType('resource').some(entry => entry.name.includes('/media/cabo-trancado-1-')))).toBe(true);
+  await page.reload();
+  expect(await left()).toBeLessThan(1000);
+  expect(await downloaded()).toBe(0);
+});
+
+test('na abertura, a foto só aparece depois de decodificada', async ({ page }) => {
+  let release = () => {};
+  const held = new Promise<void>(done => { release = done; });
+  await page.route(/\/media\/mouse-sem-fio-1-/, async route => { await held; await route.continue(); });
+  await page.goto('/', { waitUntil: 'commit' });
+  const photo = (name: string) => page.locator(`section img[src*="${name}"]`).first().locator('xpath=ancestor::div[1]');
+  await expect(photo('fone-grafite')).toHaveCSS('opacity', '1');
+  await expect(photo('mouse-sem-fio')).toHaveCSS('opacity', '0');
+  release();
+  await expect(photo('mouse-sem-fio')).toHaveCSS('opacity', '1');
+});
+
 test('a última unidade acaba depois da compra e o banco pode atrasar', async ({ page }) => {
   await page.goto('/produtos?q=menta');
   await page.getByRole('region', { name: 'Resultados' }).getByRole('link', { name: /Teclado Menta/ }).click();

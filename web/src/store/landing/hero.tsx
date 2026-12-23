@@ -15,6 +15,8 @@ const span = (value: number, from: number, to: number) => {
 };
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
+const WIDE_SCREEN = '(min-width: 768px)';
+
 interface Tile { at: [col: number, row: number, cols: number, rows: number]; look: string; holds?: number }
 /** O mosaico: coluna, linha, largura e altura em casas da grade. `holds` diz qual produto mora ali. */
 const WIDE: Tile[] = [
@@ -37,6 +39,17 @@ const TALL: Tile[] = [
   { at: [1, 2, 1, 1], look: 'rounded-br-full bg-salvia', holds: 5 },
   { at: [2, 2, 2, 1], look: 'bg-sol', holds: 2 },
 ];
+
+const sizesOf = (tile: Tile, wide: boolean) => (wide ? '34vh' : tile.holds === 0 || tile.holds === 4 ? '42vw' : '36vw');
+
+/** As fotos do mosaico, no tamanho em que ele vai pedir. */
+export function heroPhotos(products: Product[]) {
+  const wide = window.matchMedia(WIDE_SCREEN).matches;
+  return (wide ? WIDE : TALL).flatMap(tile => {
+    const image = tile.holds === undefined ? undefined : products[tile.holds]?.images[0];
+    return image ? [{ url: image.url, sizes: sizesOf(tile, wide) }] : [];
+  });
+}
 
 interface Stage { w: number; h: number }
 function useStage() {
@@ -64,7 +77,7 @@ const STATEMENT = 'Cada objeto daqui foi escolhido pelo toque, pelo som e pelo p
 export function Hero({ products, calm }: { products: Product[]; calm: boolean }) {
   const section = useRef<HTMLElement>(null);
   const [stageRef, stage] = useStage();
-  const wide = useMedia('(min-width: 768px)');
+  const wide = useMedia(WIDE_SCREEN);
   const p = useGlide({ target: section, offset: ['start start', 'end end'] });
   const tiles = wide ? WIDE : TALL;
   const bodies = tiles.filter(tile => tile.holds !== undefined);
@@ -126,6 +139,7 @@ function Shape({ tile, index, p, stage, wide }: PieceProps) {
 }
 
 function Body({ product, tile, index, total, p, stage, wide }: PieceProps & { product: Product; total: number }) {
+  const [ready, setReady] = useState(false);
   const box = boxOf(tile, stage, wide);
   const size = Math.min(stage.w, stage.h) * (wide ? 0.34 : 0.42);
   // Em casa o produto passa um pouco da borda da peça; na peça deitada, quem manda é a largura.
@@ -153,8 +167,9 @@ function Body({ product, tile, index, total, p, stage, wide }: PieceProps & { pr
   const rotate = useTransform(p, value => state(value).rotate);
   return (
     <m.div className="pointer-events-none absolute top-0 left-0 z-10 will-change-transform" style={{ x, y, scale, rotate, width: size, height: size }}>
-      <div className="brota size-full" style={{ '--i': index + 5 } as CSSProperties}>
-        <Float index={index}><Photo image={product.images[0]} sizes={wide ? '34vh' : '42vw'} decorative priority className="size-full" /></Float>
+      {/* Até a foto estar decodificada fica só a forma colorida; depois ela entra animada. */}
+      <div className={`size-full ${ready ? 'brota' : 'opacity-0'}`} style={{ '--i': index + 5 } as CSSProperties}>
+        <Float index={index}><Photo image={product.images[0]} sizes={sizesOf(tile, wide)} decorative priority onReady={() => setReady(true)} className="size-full" /></Float>
       </div>
     </m.div>
   );

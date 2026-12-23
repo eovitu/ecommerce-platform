@@ -4,6 +4,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createBrowserRouter, Link, useRouteError } from 'react-router';
 import { RouterProvider } from 'react-router/dom';
+import { boot } from './boot';
 import { ApiError } from './lib/api';
 import { AuthProvider } from './lib/auth';
 import { Landing } from './store/landing';
@@ -77,7 +78,7 @@ const router = createBrowserRouter([
   ...(import.meta.env.MODE === 'demo' ? [] : [{ path: 'admin/*', lazy: async () => ({ Component: (await import('./admin/admin')).Admin }), errorElement: <Broken /> }]),
 ]);
 
-createRoot(document.getElementById('root')!).render(
+void boot(client, [animations()], () => createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={client}>
       <AuthProvider>
@@ -85,4 +86,4 @@ createRoot(document.getElementById('root')!).render(
       </AuthProvider>
     </QueryClientProvider>
   </StrictMode>,
-);
+));
