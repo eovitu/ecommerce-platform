@@ -1,0 +1,12 @@
+**
+!pom.xml
+!mvnw
+!.mvn
+!libs
+!services
+**/target
+**/src/test
+**/.env*
+**/.secrets
+**/*.pem
+**/*.log
