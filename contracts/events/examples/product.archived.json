@@ -1,0 +1,26 @@
+{
+  "eventId": "1d2c3b4a-0000-4000-8000-000000000001",
+  "eventType": "product.archived",
+  "occurredAt": "2026-12-22T18:00:00Z",
+  "aggregateId": "0b8f7c52-5a0e-3c55-9d5e-0d5f1a4b7c01",
+  "aggregateVersion": 8,
+  "data": {
+    "name": "Teclado mecânico",
+    "description": "Layout ABNT2 com switches táteis",
+    "price": "349.90",
+    "status": "ARCHIVED",
+    "categories": [
+      {
+        "id": "8a51c0de-7f0f-3b0b-8b62-2c1f2f0f9a01",
+        "name": "Periféricos"
+      }
+    ],
+    "images": [
+      {
+        "url": "/media/teclado.webp",
+        "alt": "Teclado visto de cima"
+      }
+    ],
+    "createdAt": "2026-12-22T17:00:00Z"
+  }
+}

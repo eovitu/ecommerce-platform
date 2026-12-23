@@ -1,0 +1,20 @@
+{
+  "eventId": "1d2c3b4a-0000-4000-8000-000000000006",
+  "eventType": "order.payment_late",
+  "occurredAt": "2026-12-22T18:00:00Z",
+  "aggregateId": "5f0c1f7e-3f43-4c57-9a3e-6b0f5f0f1a01",
+  "aggregateVersion": 2,
+  "data": {
+    "userId": "c0a8012e-0c55-4d0c-9f0f-0f6a5b7c8d01",
+    "status": "RECONCILIACAO_PENDENTE",
+    "total": "349.90",
+    "items": [
+      {
+        "productId": "0b8f7c52-5a0e-3c55-9d5e-0d5f1a4b7c01",
+        "name": "Teclado mecânico",
+        "quantity": 1,
+        "unitPrice": "349.90"
+      }
+    ]
+  }
+}
