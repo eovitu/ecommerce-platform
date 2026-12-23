@@ -1,0 +1,44 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: search
+  datasource:
+    hikari:
+      # Menor que os 5 s do gateway, para o cliente receber um 503 claro em vez de esperar à toa.
+      connection-timeout: 3000
+  elasticsearch:
+    uris: http://elasticsearch:9200
+    connection-timeout: 1s
+    socket-timeout: 3s
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:kafka:9092}
+    consumer:
+      group-id: search
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      properties:
+        # Sem isto, um endereço do Kafka que não resolve derruba a subida do serviço. O prazo é de um ano
+        # porque, vencido ele, o consumidor não se recupera sozinho.
+        "[bootstrap.resolve.timeout.ms]": 31536000000
+        # Tempo até outra instância assumir as partições de uma que morreu. O padrão é 45 s.
+        "[session.timeout.ms]": 15000
+        "[heartbeat.interval.ms]": 5000
+  jackson:
+    deserialization:
+      accept-float-as-int: false
+platform:
+  jwt:
+    issuer: https://identity.ecommerce.local
+    audience: ecommerce-api
+search:
+  indexing:
+    enabled: true
+management:
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      group:
+        readiness:
+          include: readinessState,db,elasticsearch

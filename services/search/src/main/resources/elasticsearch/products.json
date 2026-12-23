@@ -1,0 +1,47 @@
+{
+  "settings": {
+    "number_of_shards": 1,
+    "number_of_replicas": 0,
+    "refresh_interval": "1s",
+    "analysis": {
+      "filter": {
+        "plural_oes": { "type": "pattern_replace", "pattern": "([^aeiou])oes$", "replacement": "$1ões" },
+        "plural_aes": { "type": "pattern_replace", "pattern": "([^aeiou])aes$", "replacement": "$1ães" },
+        "plural_ois": { "type": "pattern_replace", "pattern": "([^aeiou])ois$", "replacement": "$1óis" },
+        "stopwords": { "type": "stop", "stopwords": "_portuguese_" },
+        "singular": { "type": "stemmer", "language": "minimal_portuguese" }
+      },
+      "analyzer": {
+        "portuguese_text": {
+          "tokenizer": "standard",
+          "filter": ["lowercase", "stopwords", "plural_oes", "plural_aes", "plural_ois", "singular", "asciifolding"]
+        },
+        "plain": { "tokenizer": "standard", "filter": ["lowercase", "asciifolding"] }
+      }
+    }
+  },
+  "mappings": {
+    "dynamic": "strict",
+    "properties": {
+      "id": { "type": "keyword" },
+      "name": {
+        "type": "text",
+        "analyzer": "portuguese_text",
+        "fields": {
+          "exact": { "type": "text", "analyzer": "plain" },
+          "prefix": { "type": "search_as_you_type", "analyzer": "plain" }
+        }
+      },
+      "description": { "type": "text", "analyzer": "portuguese_text" },
+      "categoryNames": { "type": "text", "analyzer": "portuguese_text" },
+      "categoryIds": { "type": "keyword" },
+      "categoryKeys": { "type": "keyword" },
+      "categories": { "type": "object", "enabled": false },
+      "image": { "type": "object", "enabled": false },
+      "priceCents": { "type": "long" },
+      "available": { "type": "boolean" },
+      "sold": { "type": "long" },
+      "createdAt": { "type": "date" }
+    }
+  }
+}
