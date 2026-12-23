@@ -4,6 +4,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createBrowserRouter, Link, useRouteError } from 'react-router';
 import { RouterProvider } from 'react-router/dom';
+import { boot } from './boot';
 import { ApiError } from './lib/api';
 import { AuthProvider } from './lib/auth';
 import { Landing } from './store/landing';
@@ -42,6 +43,7 @@ const NotFound = () => (
 /** Só o que a loja usa, sem arrastar nem layout, e fora do pacote que abre a primeira tela. */
 const animations = () => import('./ui/animations').then(module => module.default);
 const account = () => import('./store/account');
+const demo = () => import('./demo/pages');
 const router = createBrowserRouter([
   {
     element: <StoreLayout />,
@@ -50,9 +52,16 @@ const router = createBrowserRouter([
       { index: true, element: <Landing /> },
       { path: 'produtos', lazy: async () => ({ Component: (await import('./store/products')).Products }) },
       { path: 'produtos/:id', lazy: async () => ({ Component: (await import('./store/product')).ProductPage }) },
-      { path: 'entrar', lazy: async () => ({ Component: (await account()).Login }) },
-      { path: 'criar-conta', lazy: async () => ({ Component: (await account()).Register }) },
-      { path: 'saude', lazy: async () => ({ Component: (await import('./store/public-health')).PublicHealth }) },
+      // A demonstração não pede senha e não tem serviços para mostrar. A comparação fica escrita aqui para o build descartar o outro lado.
+      ...(import.meta.env.MODE === 'demo' ? [
+        { path: 'entrar', lazy: async () => ({ Component: (await demo()).Enter }) },
+        { path: 'criar-conta', lazy: async () => ({ Component: (await demo()).Enter }) },
+        { path: 'creditos', lazy: async () => ({ Component: (await demo()).Credits }) },
+      ] : [
+        { path: 'entrar', lazy: async () => ({ Component: (await account()).Login }) },
+        { path: 'criar-conta', lazy: async () => ({ Component: (await account()).Register }) },
+        { path: 'saude', lazy: async () => ({ Component: (await import('./store/public-health')).PublicHealth }) },
+      ]),
       {
         lazy: async () => ({ Component: (await account()).RequireUser }),
         children: [
@@ -66,10 +75,10 @@ const router = createBrowserRouter([
       { path: '*', element: <NotFound /> },
     ],
   },
-  { path: 'admin/*', lazy: async () => ({ Component: (await import('./admin/admin')).Admin }), errorElement: <Broken /> },
+  ...(import.meta.env.MODE === 'demo' ? [] : [{ path: 'admin/*', lazy: async () => ({ Component: (await import('./admin/admin')).Admin }), errorElement: <Broken /> }]),
 ]);
 
-createRoot(document.getElementById('root')!).render(
+void boot(client, [animations()], () => createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={client}>
       <AuthProvider>
@@ -77,4 +86,4 @@ createRoot(document.getElementById('root')!).render(
       </AuthProvider>
     </QueryClientProvider>
   </StrictMode>,
-);
+));

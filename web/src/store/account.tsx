@@ -3,6 +3,7 @@ import { useState, type FormEvent, type ReactNode } from 'react';
 import { Link, Navigate, Outlet, useLocation, useNavigate, useSearchParams } from 'react-router';
 import { ApiError, get, post, put, setSession } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
+import { DEMO } from '@/lib/demo';
 import type { Profile } from '@/lib/types';
 import { Field } from '@/ui/field';
 import { Failure, Loading } from '@/ui/states';
@@ -112,7 +113,7 @@ export function Account() {
         : (
           <div className="grid gap-14">
             <ProfileForm profile={profile.data} />
-            <PasswordForm />
+            {!DEMO && <PasswordForm />}
             <div>
               <button type="button" className="tecla bg-papel text-tinta" onClick={() => void logout(() => void navigate('/', { flushSync: true })).catch(() => undefined)}>Sair de todos os aparelhos</button>
             </div>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { useAuth } from '@/lib/auth';
+import { DEMO } from '@/lib/demo';
 
 const LETTERS = [...'tátil'];
 const LOOK = ['bg-coral', 'bg-sol rounded-full', 'bg-ceu', 'bg-lilas rounded-tl-full', 'bg-limao rounded-br-full'];
@@ -46,11 +47,11 @@ export function Footer() {
           <nav aria-label="Loja" className={links}>
             <Link className={link} to="/produtos">Todos os produtos</Link>
             <Link className={link} to="/produtos?ordem=newest">Novidades</Link>
-            <Link className={link} to="/saude">Situação da loja</Link>
+            {DEMO ? <Link className={link} to="/creditos">Créditos das fotos</Link> : <Link className={link} to="/saude">Situação da loja</Link>}
           </nav>
           <nav aria-label="Conta" className={links}>
             <Link className={link} to={user ? '/pedidos' : '/entrar'}>{user ? 'Meus pedidos' : 'Entrar'}</Link>
-            <Link className={link} to={user ? '/conta' : '/criar-conta'}>{user ? 'Minha conta' : 'Criar conta'}</Link>
+            {(user || !DEMO) && <Link className={link} to={user ? '/conta' : '/criar-conta'}>{user ? 'Minha conta' : 'Criar conta'}</Link>}
             {isAdmin && <Link className={link} to="/admin">Painel</Link>}
           </nav>
         </div>

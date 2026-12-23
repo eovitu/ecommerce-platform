@@ -1,4 +1,6 @@
-# E-commerce Platform
+# tátil
+
+Plataforma de e-commerce de estudo.
 
 ![Página inicial da tátil, a loja do projeto](docs/capa.jpg)
 
@@ -10,7 +12,9 @@
 [![CI](https://github.com/eovitu/ecommerce-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/eovitu/ecommerce-platform/actions/workflows/ci.yml)
 
 Loja e painel de administração em React sobre cinco serviços em Java, feitos para continuar vendendo certo quando muita gente chega junto ou quando uma parte cai.
-É um projeto de estudo que roda só na sua máquina: a loja é fictícia e nenhum pagamento real é processado.
+A loja é fictícia e nenhum pagamento real é processado.
+
+**[Abrir a loja de demonstração](https://tatil-loja.vercel.app)**: roda inteira no navegador, com dados de exemplo. Os serviços em Java, o Kafka e os bancos rodam só na sua máquina, com o Docker.
 
 **Stack:** Java 21, Spring Boot 4, Spring Cloud Gateway, PostgreSQL 18, Redis 8, Kafka 4 com Debezium, Elasticsearch 9,
 React 19, TypeScript, Vite, Tailwind, Docker Compose, Testcontainers e Playwright.

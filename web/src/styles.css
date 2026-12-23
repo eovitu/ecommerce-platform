@@ -155,6 +155,19 @@
 @keyframes subir { from { transform: translateY(110%); } }
 [data-visto='true'] .mascara > span { animation: none; }
 
+/* Tela de carregamento: vem pronta no HTML, com as mesmas peças do rodapé. */
+#carregando { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--color-papel); transition: opacity 500ms var(--ease-macia); }
+#carregando p { display: flex; font-size: clamp(2.5rem, 9vw, 5rem); font-weight: 600; line-height: 1; }
+#carregando span { display: grid; place-items: center; width: 1.6em; height: 1.6em; animation: pular 1100ms var(--ease-macia) infinite alternate both; }
+#carregando span:nth-child(1) { background: var(--color-coral); }
+#carregando span:nth-child(2) { background: var(--color-sol); border-radius: 50%; animation-delay: 90ms; }
+#carregando span:nth-child(3) { background: var(--color-ceu); animation-delay: 180ms; }
+#carregando span:nth-child(4) { background: var(--color-lilas); border-top-left-radius: 100%; animation-delay: 270ms; }
+#carregando span:nth-child(5) { background: var(--color-limao); border-top-right-radius: 100%; animation-delay: 360ms; }
+#carregando.carregando-saindo { opacity: 0; pointer-events: none; }
+@keyframes pular { from { transform: translateY(12%); } to { transform: translateY(-12%); } }
+@media (prefers-reduced-motion: reduce) { #carregando span { animation: none; } }
+
 @keyframes surgir { from { opacity: 0; } }
 .surgir { animation: surgir 700ms var(--ease-macia) both; }
 /* Barras do painel crescem a partir da base. */

@@ -6,6 +6,7 @@ import { formatMoney, plural } from '@/lib/format';
 import { PAGE_SIZE, productsQuery, searchQuery, useCategories, type Filters } from '@/lib/queries';
 import type { SearchResult, SearchSort } from '@/lib/types';
 import { Panel } from '@/ui/panel';
+import { CARD_SIZES } from '@/ui/photo';
 import { Empty, Failure, Loading } from '@/ui/states';
 import { useTitle } from '@/ui/title';
 import { CardSkeleton, GRID, ProductCard } from './product-card';
@@ -120,7 +121,7 @@ export function Products() {
                 <div className={`${GRID} xl:grid-cols-3`}>
                   {results.data.items.map((item, index) => (
                     <Rise key={item.id} index={index % 3}>
-                      <ProductCard priority={index < 2} sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 36vw, 50vw" product={{ ...item, marks: item.highlights?.name }} />
+                      <ProductCard priority={index < 2} sizes={CARD_SIZES} product={{ ...item, marks: item.highlights?.name }} />
                     </Rise>
                   ))}
                 </div>
