@@ -1,0 +1,90 @@
+server:
+  port: 8080
+  # O endereço remoto precisa ser o da conexão, nunca o que o cliente declarar em cabeçalho.
+  forward-headers-strategy: none
+  netty:
+    # Só conta silêncio: esperando o próximo pedido ou no meio do cabeçalho. Resposta demorada não conta.
+    idle-timeout: 60s
+
+management:
+  health:
+    # O gateway funciona sem Redis, e o usuário dele não pode executar INFO.
+    redis:
+      enabled: false
+  server:
+    port: 8081
+  endpoints:
+    web:
+      discovery:
+        enabled: false
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+spring:
+  application:
+    name: gateway
+  data:
+    redis:
+      repositories:
+        enabled: false
+  cloud:
+    gateway:
+      server:
+        webflux:
+          forwarded:
+            enabled: false
+          x-forwarded:
+            enabled: false
+          httpclient:
+            connect-timeout: 1000
+            response-timeout: 5s
+            pool:
+              # Menor que o keep-alive dos serviços, para não reusar conexão que o outro lado já fechou.
+              max-idle-time: 10s
+
+gateway:
+  services:
+    identity-url: ${IDENTITY_URL:http://identity:8080}
+    catalog-url: ${CATALOG_URL:http://catalog:8080}
+    order-url: ${ORDER_URL:http://order:8080}
+    search-url: ${SEARCH_URL:http://search:8080}
+  cors:
+    allowed-origins: http://localhost:3000
+  breaker:
+    open-duration: 10s
+  health:
+    interval: 5s
+    # Acima disso o serviço está no ar, mas conta como lento.
+    slow-check: 500ms
+    slow-p95: 1s
+  body:
+    timeout: 10s
+    # Prazo do envio de imagem, que vai até 6 MB.
+    upload-timeout: 30s
+    # Quanto o catalog pode levar para processar a imagem e responder.
+    upload-response-timeout: 30s
+  # Swagger UI em /swagger-ui.html. Ligado só no Compose, que é local.
+  swagger:
+    enabled: false
+  # Prazo para o cabeçalho chegar inteiro, contado desde a conexão ou o fim da resposta anterior.
+  # Precisa passar do idle-timeout, que senão nunca agiria.
+  header-timeout: 90s
+  # Por quanto tempo as chaves do identity valem sem buscar de novo.
+  jwks-cache-ttl: 5m
+  limits:
+    ip: { burst: 200, every: 10ms }
+    login: { burst: 30, every: 2s }
+    register: { burst: 10, every: 6s }
+    # A loja renova a sessão a cada abertura de página, e cada renovação grava uma linha no identity.
+    refresh: { burst: 60, every: 1s }
+    user: { burst: 60, every: 50ms }
+
+platform:
+  jwt:
+    jwk-set-uri: ${gateway.services.identity-url}/.well-known/jwks.json
+    issuer: https://identity.ecommerce.local
+    audience: ecommerce-api
