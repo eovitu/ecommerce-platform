@@ -1,9 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "",
-  "installCommand": "",
-  "outputDirectory": ".",
+  "buildCommand": "npm run build:demo",
+  "installCommand": "npm ci",
+  "outputDirectory": "dist-demo",
   "rewrites": [{ "source": "/((?!assets/|media/|foto/|hero/|favicon).*)", "destination": "/app.html" }],
   "headers": [
     {
