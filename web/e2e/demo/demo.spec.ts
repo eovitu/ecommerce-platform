@@ -99,6 +99,26 @@ test('na abertura, a foto só aparece depois de decodificada', async ({ page }) 
   await expect(photo('mouse-sem-fio')).toHaveCSS('opacity', '1');
 });
 
+test('sem rolagem lateral, as setas percorrem a coleção inteira', async ({ page }) => {
+  await page.setViewportSize({ width: 900, height: 800 });
+  await page.goto('/');
+  const section = page.getByRole('region', { name: 'A coleção inteira cabe numa mesa' });
+  const next = section.getByRole('button', { name: 'Próximos produtos' });
+  const back = section.getByRole('button', { name: 'Produtos anteriores' });
+  await expect(back).toHaveAttribute('aria-disabled', 'true');
+  await next.click();
+  await expect(back).toHaveAttribute('aria-disabled', 'false');
+  const last = section.getByRole('listitem').last();
+  await expect(async () => {
+    await next.click();
+    await expect(next).toHaveAttribute('aria-disabled', 'true', { timeout: 1500 });
+  }).toPass();
+  // Só a posição lateral importa: a altura depende de onde a página parou.
+  await expect.poll(async () => { const box = await last.boundingBox(); return box!.x >= 0 && box!.x + box!.width <= 900; }).toBe(true);
+  await back.click();
+  await expect(next).toHaveAttribute('aria-disabled', 'false');
+});
+
 test('a última unidade acaba depois da compra e o banco pode atrasar', async ({ page }) => {
   await page.goto('/produtos?q=menta');
   await page.getByRole('region', { name: 'Resultados' }).getByRole('link', { name: /Teclado Menta/ }).click();
